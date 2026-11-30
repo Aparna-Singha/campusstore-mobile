@@ -1,56 +1,52 @@
-# Welcome to your Expo app 👋
+# CampusStore
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+CampusStore is a campus essentials browsing app built with Expo, React Native, Expo Router and TypeScript. This repository will grow through five progressive assignments. Assignment 1 is the static Home foundation.
 
-## Get started
+## Assignment 1
 
-1. Install dependencies
+The Home screen shows CampusStore branding, the Scaler School of Technology location, an uncontrolled search input, and an introduction to campus categories. It uses native `View`, `Text`, `TextInput`, `ScrollView`, `SafeAreaView`, Flexbox and `StyleSheet.create`. Search results and category cards belong to later assignments.
 
-   ```bash
-   npm install
-   ```
+## Structure
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+src/app/_layout.tsx             Root router layout
+src/app/(tabs)/_layout.tsx      Existing Home/Explore tab structure
+src/app/(tabs)/index.tsx        CampusStore Home
+src/app/(tabs)/explore.tsx      Minimal static Explore screen
+src/components/                Reserved for Assignment 2
+src/data/                      Reserved for Assignment 2
+assets/                        App icons and splash assets
+screenshots/                   Two genuine device screenshots
+demo/                          Assignment 1 screen recording
+docs/                          Viva and verification notes
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Run
 
-### Other setup steps
+Install Node.js 22 and npm, then run:
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+npm ci
+npx expo start
+```
 
-## Learn more
+Install Expo Go on a compatible Android phone, connect it to the same network as the computer, and scan the QR code. If local network discovery fails, run `npx expo start --tunnel`. If Expo Go does not support this SDK on the device, use an SDK 58 development build through Expo's build service.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Assignment 1 change summary and verification
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Replaced the generated demonstration screens with the CampusStore Home and a minimal Explore screen. Organized routes under `src/app/(tabs)` and reserved component and data folders for future milestones. The Home screen remains a static Assignment 1 foundation.
 
-## Join the community
+TypeScript, lint, Expo Doctor (20/20), `git diff --check`, and Android bundle export passed locally. The student reports successful physical OnePlus Android testing in Expo Go: Home and tabs load, branding and location are visible, search accepts `Notebook`, scrolling works, the footer clears the tab bar, and the current status bar icons are readable. Codex reviewed the source and media but did not independently run the phone. `npm audit` reports three moderate findings in the existing Expo dependency chain; see the [verification report](docs/assignment-1-verification.md).
 
-Join our community of developers creating universal apps.
+## Screenshots and demo
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+These are genuine phone captures. The Home capture predates the status bar contrast correction and still includes Expo Go's Tools button; the student confirmed the current app shows dark icons without that button. The Search capture shows typed text, the category section, information panel, and footer.
+
+<img src="screenshots/assignment-1-home.webp" alt="CampusStore Home screen" width="280" />
+<img src="screenshots/assignment-1-search.webp" alt="CampusStore search and footer" width="280" />
+
+[Watch the Assignment 1 demo](demo/assignment-1-demo.mp4) (31.62 seconds)
+
+## Milestone
+
+The Assignment 1 milestone is the annotated [`assignment-1` tag](https://github.com/Aparna-Singha/campusstore-mobile/tree/assignment-1). The same repository will be extended through the later assignments.

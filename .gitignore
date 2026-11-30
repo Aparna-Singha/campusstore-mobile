@@ -41,3 +41,11 @@ example
 # generated native folders
 /ios
 /android
+
+# Temporary exports and build output
+.expo-shared/
+.tmp/
+*.log
+.env
+.env.*
+!.env.example
