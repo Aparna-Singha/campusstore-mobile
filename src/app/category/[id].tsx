@@ -1,12 +1,19 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import ProductCard from '@/components/ProductCard';
 import { categories } from '@/data/categories';
+import { products, type Product } from '@/data/products';
 
 export default function CategoryScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const category = categories.find((item) => item.id === id);
+  const categoryProducts = products.filter((product) => product.categoryId === id);
+
+  function showAddAlert(product: Product) {
+    Alert.alert(`${product.name} — cart coming soon!`);
+  }
 
   return (
     <SafeAreaView style={styles.screen} edges={['bottom', 'left', 'right']}>
@@ -17,19 +24,20 @@ export default function CategoryScreen() {
         headerTintColor: '#173F30',
       }} />
       {category ? (
-        <View style={styles.content}>
+        <ScrollView contentContainerStyle={styles.content}>
           <Text style={styles.eyebrow}>CAMPUSSTORE CATEGORY</Text>
           <Text style={styles.title}>{category.name}</Text>
-          <Text style={styles.id}>Category ID: {category.id}</Text>
-          <View style={styles.panel}>
-            <Text style={styles.panelTitle}>Products coming next</Text>
-            <Text style={styles.body}>The product catalog arrives in Assignment 4.</Text>
+          <Text style={styles.subtitle}>{categoryProducts.length} products for campus life</Text>
+          <View style={styles.productList}>
+            {categoryProducts.map((product) => (
+              <ProductCard key={product.id} product={product} onAdd={showAddAlert} />
+            ))}
           </View>
-        </View>
+        </ScrollView>
       ) : (
         <View style={styles.content}>
           <Text style={styles.title}>Category not found</Text>
-          <Text style={styles.body}>This category is unavailable. Use Back to return to Home.</Text>
+          <Text style={styles.subtitle}>This category is unavailable. Use Back to return to Home.</Text>
         </View>
       )}
     </SafeAreaView>
@@ -38,11 +46,9 @@ export default function CategoryScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#F7F8F2' },
-  content: { flex: 1, padding: 24, paddingTop: 36 },
+  content: { padding: 20, paddingTop: 28, paddingBottom: 32 },
   eyebrow: { color: '#49634F', fontSize: 11, fontWeight: '800', letterSpacing: 1.5 },
-  title: { color: '#173F30', fontSize: 30, fontWeight: '800', marginTop: 12 },
-  id: { color: '#49634F', fontSize: 14, marginTop: 8 },
-  panel: { backgroundColor: '#E6EDE0', borderRadius: 22, padding: 22, marginTop: 32 },
-  panelTitle: { color: '#173F30', fontSize: 21, fontWeight: '700' },
-  body: { color: '#49634F', fontSize: 16, lineHeight: 24, marginTop: 10 },
+  title: { color: '#173F30', fontSize: 29, fontWeight: '800', marginTop: 12 },
+  subtitle: { color: '#49634F', fontSize: 15, lineHeight: 22, marginTop: 8 },
+  productList: { marginTop: 24 },
 });

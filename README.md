@@ -58,3 +58,7 @@ Home now has controlled search, a conditional Clear button, a trimmed search pre
 ## Assignment 3 change summary
 
 Category cards now open a typed dynamic category route in the root Stack. The detail displays the selected category and a product placeholder, while unknown IDs show a safe fallback. Home search and tabs remain. Genuine Assignment 3 screenshots and demo are pending; see [verification notes](docs/assignment-3-verification.md).
+
+## Assignment 4 change summary
+
+Eight typed campus products now appear in their matching categories through reusable ProductCard views. Each card shows an image, quantity, numeric price and an ADD button that names the product in a placeholder Alert. The category screen uses `ScrollView` and `map` for this milestone. Genuine Assignment 4 media is pending; see [verification notes](docs/assignment-4-verification.md).
