@@ -1,27 +1,38 @@
 # CampusStore
 
-CampusStore is a campus essentials browsing app built with Expo, React Native, Expo Router and TypeScript. This repository will grow through five progressive assignments. Assignment 1 is the static Home foundation.
+CampusStore is a campus essentials browsing app for students at Scaler School of Technology in Bengaluru. It is one Expo, React Native and TypeScript project built through five progressive assignments. The approved forest-green and cream Home design remains the foundation.
 
-## Assignment 1
+## Assignment progression
 
-The Home screen shows CampusStore branding, the Scaler School of Technology location, an uncontrolled search input, and an introduction to campus categories. It uses native `View`, `Text`, `TextInput`, `ScrollView`, `SafeAreaView`, Flexbox and `StyleSheet.create`. Search results and category cards belong to later assignments.
+| Milestone | Features |
+|---|---|
+| [Assignment 1](https://github.com/Aparna-Singha/campusstore-mobile/tree/assignment-1) | Static Home, campus header, search area and category introduction |
+| [Assignment 2](https://github.com/Aparna-Singha/campusstore-mobile/commit/adbd5aab608e58c0079670da032da5bcc6aebeb4) | Controlled search, Clear button, preview and typed category grid with Alerts |
+| [Assignment 3](https://github.com/Aparna-Singha/campusstore-mobile/commit/b86a91905a0119ef842c3361849951e40b7e3de8) | Root Stack, dynamic category route and invalid-ID fallback |
+| [Assignment 4](https://github.com/Aparna-Singha/campusstore-mobile/commit/a50ff6d56da96706e42fb9625bf17fa58bd529f3) | Typed products, category filtering, reusable cards and product-specific ADD Alerts |
+| Assignment 5 | Two-column FlatList, category title/count, valid empty category and final regression |
 
-## Structure
+Each numbered implementation was committed separately on `main`. Tags `assignment-2` through `assignment-5` await genuine screenshots and demos for their corresponding submission snapshots; `assignment-1` is already tagged. No later features were placed in an earlier implementation commit.
+
+## Navigation and data
+
+Home shows the controlled search and category grid. Pressing a category opens `/category/[id]` above the Home/Explore tabs; Back returns to Home. Four categories have two products each. The valid Hostel Essentials category is empty, while an unknown ID shows “Category not found.” ADD names the selected product in a placeholder Alert; there is no cart or checkout.
+
+`Category` has `id`, `name` and `image` string fields. `Product` has `id`, `categoryId`, `name`, numeric `price`, `quantity` and `image`. A product belongs to a category when `product.categoryId === category.id`. The Home preview does not filter items.
 
 ```text
-src/app/_layout.tsx             Root router layout
-src/app/(tabs)/_layout.tsx      Existing Home/Explore tab structure
-src/app/(tabs)/index.tsx        CampusStore Home
-src/app/(tabs)/explore.tsx      Minimal static Explore screen
-src/components/                Reserved for Assignment 2
-src/data/                      Reserved for Assignment 2
+src/app/_layout.tsx             Root Stack and status bar
+src/app/(tabs)/                Home and Explore tabs
+src/app/category/[id].tsx      Dynamic category screen
+src/components/                CategoryCard and ProductCard
+src/data/                      Typed categories and products
 assets/                        App icons and splash assets
-screenshots/                   Two genuine device screenshots
-demo/                          Assignment 1 screen recording
-docs/                          Viva and verification notes
+screenshots/                   A1 media and A2–A5 capture folders
+demo/                          A1 video and A2–A5 capture folders
+docs/                          Milestone verification, viva and final review
 ```
 
-## Run
+## Run and check
 
 Install Node.js 22 and npm, then run:
 
@@ -30,35 +41,28 @@ npm ci
 npx expo start
 ```
 
-Install Expo Go on a compatible Android phone, connect it to the same network as the computer, and scan the QR code. If local network discovery fails, run `npx expo start --tunnel`. If Expo Go does not support this SDK on the device, use an SDK 58 development build through Expo's build service.
+Open the QR code in a compatible Expo Go app on an Android phone. For connection trouble, use `npx expo start --tunnel`. If Expo Go does not support the SDK, use an SDK 58 development build.
 
-## Assignment 1 change summary and verification
+```bash
+npx tsc --noEmit
+npm run lint
+npx expo-doctor
+npx expo export --platform android --output-dir /tmp/campusstore-export
+```
 
-Replaced the generated demonstration screens with the CampusStore Home and a minimal Explore screen. Organized routes under `src/app/(tabs)` and reserved component and data folders for future milestones. The Home screen remains a static Assignment 1 foundation.
+Test Home search with text, whitespace and Clear; tap each category; check Back, product filtering and each ADD Alert; open Hostel Essentials for the empty state and `/category/999` for the invalid state. See the [final review](docs/FINAL-ASSIGNMENT-REVIEW.md) for actual verification outcomes and remaining device checks.
 
-TypeScript, lint, Expo Doctor (20/20), `git diff --check`, and Android bundle export passed locally. The student reports successful physical OnePlus Android testing in Expo Go: Home and tabs load, branding and location are visible, search accepts `Notebook`, scrolling works, the footer clears the tab bar, and the current status bar icons are readable. Codex reviewed the source and media but did not independently run the phone. `npm audit` reports three moderate findings in the existing Expo dependency chain; see the [verification report](docs/assignment-1-verification.md).
+## Submission evidence
 
-## Screenshots and demo
+Assignment 1 was tested by the student on a physical OnePlus Android phone. Codex verified its media but did not run the phone. The Home screenshot below predates the status bar contrast correction and still shows Expo Go's Tools button; the student confirmed the current app has dark status icons without that button.
 
-These are genuine phone captures. The Home capture predates the status bar contrast correction and still includes Expo Go's Tools button; the student confirmed the current app shows dark icons without that button. The Search capture shows typed text, the category section, information panel, and footer.
-
-<img src="screenshots/assignment-1-home.webp" alt="CampusStore Home screen" width="280" />
-<img src="screenshots/assignment-1-search.webp" alt="CampusStore search and footer" width="280" />
+<img src="screenshots/assignment-1-home.webp" alt="Assignment 1 CampusStore Home" width="280" />
+<img src="screenshots/assignment-1-search.webp" alt="Assignment 1 search and footer" width="280" />
 
 [Watch the Assignment 1 demo](demo/assignment-1-demo.mp4) (31.62 seconds)
 
-## Milestone
+Genuine screenshots and 30–60 second demos for Assignments 2–5 are pending. Capture instructions are in each milestone's verification document. No later milestone media is represented by Assignment 1 files.
 
-The Assignment 1 milestone is the annotated [`assignment-1` tag](https://github.com/Aparna-Singha/campusstore-mobile/tree/assignment-1). The same repository will be extended through the later assignments.
+## Change summary
 
-## Assignment 2 change summary
-
-Home now has controlled search, a conditional Clear button, a trimmed search preview and five typed campus categories displayed through reusable cards. Category taps show a category-specific Alert. Genuine Assignment 2 screenshots and demo remain to be captured on a phone; see [verification notes](docs/assignment-2-verification.md).
-
-## Assignment 3 change summary
-
-Category cards now open a typed dynamic category route in the root Stack. The detail displays the selected category and a product placeholder, while unknown IDs show a safe fallback. Home search and tabs remain. Genuine Assignment 3 screenshots and demo are pending; see [verification notes](docs/assignment-3-verification.md).
-
-## Assignment 4 change summary
-
-Eight typed campus products now appear in their matching categories through reusable ProductCard views. Each card shows an image, quantity, numeric price and an ADD button that names the product in a placeholder Alert. The category screen uses `ScrollView` and `map` for this milestone. Genuine Assignment 4 media is pending; see [verification notes](docs/assignment-4-verification.md).
+The project grew from a static Home into a typed browsing experience. Assignments 2–5 added controlled search, data-driven categories, dynamic routing, reusable product cards, and a two-column FlatList with clear empty and invalid states. The app uses native React Native components, Expo Router and StyleSheet, without a backend, cart or external UI library.

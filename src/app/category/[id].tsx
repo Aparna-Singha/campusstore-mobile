@@ -1,5 +1,5 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ProductCard from '@/components/ProductCard';
@@ -24,18 +24,33 @@ export default function CategoryScreen() {
         headerTintColor: '#173F30',
       }} />
       {category ? (
-        <ScrollView contentContainerStyle={styles.content}>
-          <Text style={styles.eyebrow}>CAMPUSSTORE CATEGORY</Text>
-          <Text style={styles.title}>{category.name}</Text>
-          <Text style={styles.subtitle}>{categoryProducts.length} products for campus life</Text>
-          <View style={styles.productList}>
-            {categoryProducts.map((product) => (
-              <ProductCard key={product.id} product={product} onAdd={showAddAlert} />
-            ))}
-          </View>
-        </ScrollView>
+        <FlatList
+          data={categoryProducts}
+          renderItem={({ item }) => (
+            <View style={styles.productColumn}>
+              <ProductCard product={item} onAdd={showAddAlert} />
+            </View>
+          )}
+          keyExtractor={(item) => item.id}
+          numColumns={2}
+          columnWrapperStyle={styles.row}
+          contentContainerStyle={styles.listContent}
+          ListHeaderComponent={
+            <View style={styles.header}>
+              <Text style={styles.eyebrow}>CAMPUSSTORE CATEGORY</Text>
+              <Text style={styles.title}>{category.name}</Text>
+              <Text style={styles.subtitle}>{categoryProducts.length} products for campus life</Text>
+            </View>
+          }
+          ListEmptyComponent={
+            <View style={styles.emptyPanel}>
+              <Text style={styles.emptyTitle}>Nothing on this shelf yet</Text>
+              <Text style={styles.subtitle}>No products available in this category yet.</Text>
+            </View>
+          }
+        />
       ) : (
-        <View style={styles.content}>
+        <View style={styles.invalidContent}>
           <Text style={styles.title}>Category not found</Text>
           <Text style={styles.subtitle}>This category is unavailable. Use Back to return to Home.</Text>
         </View>
@@ -46,9 +61,14 @@ export default function CategoryScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#F7F8F2' },
-  content: { padding: 20, paddingTop: 28, paddingBottom: 32 },
+  listContent: { paddingHorizontal: 16, paddingTop: 20, paddingBottom: 32 },
+  header: { paddingHorizontal: 4, paddingBottom: 24 },
   eyebrow: { color: '#49634F', fontSize: 11, fontWeight: '800', letterSpacing: 1.5 },
   title: { color: '#173F30', fontSize: 29, fontWeight: '800', marginTop: 12 },
   subtitle: { color: '#49634F', fontSize: 15, lineHeight: 22, marginTop: 8 },
-  productList: { marginTop: 24 },
+  row: { justifyContent: 'space-between' },
+  productColumn: { width: '48%' },
+  emptyPanel: { backgroundColor: '#E6EDE0', borderRadius: 20, padding: 22, marginTop: 8 },
+  emptyTitle: { color: '#173F30', fontSize: 20, fontWeight: '700' },
+  invalidContent: { flex: 1, padding: 24, paddingTop: 36 },
 });
