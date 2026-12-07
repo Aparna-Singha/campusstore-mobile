@@ -50,3 +50,7 @@ These are genuine phone captures. The Home capture predates the status bar contr
 ## Milestone
 
 The Assignment 1 milestone is the annotated [`assignment-1` tag](https://github.com/Aparna-Singha/campusstore-mobile/tree/assignment-1). The same repository will be extended through the later assignments.
+
+## Assignment 2 change summary
+
+Home now has controlled search, a conditional Clear button, a trimmed search preview and five typed campus categories displayed through reusable cards. Category taps show a category-specific Alert. Genuine Assignment 2 screenshots and demo remain to be captured on a phone; see [verification notes](docs/assignment-2-verification.md).
