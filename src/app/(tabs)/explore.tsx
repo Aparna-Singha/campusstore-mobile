@@ -6,7 +6,7 @@ export default function ExploreScreen() {
     <SafeAreaView style={styles.screen}>
       <View style={styles.content}>
         <Text style={styles.title}>Explore</Text>
-        <Text style={styles.description}>Campus categories are coming in Assignment 2.</Text>
+        <Text style={styles.description}>Explore campus essentials by selecting a category on the Home screen.</Text>
       </View>
     </SafeAreaView>
   );
