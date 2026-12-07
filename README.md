@@ -10,7 +10,7 @@ CampusStore is a campus essentials browsing app for students at Scaler School of
 | [Assignment 2](https://github.com/Aparna-Singha/campusstore-mobile/commit/adbd5aab608e58c0079670da032da5bcc6aebeb4) | Controlled search, Clear button, preview and typed category grid with Alerts |
 | [Assignment 3](https://github.com/Aparna-Singha/campusstore-mobile/commit/b86a91905a0119ef842c3361849951e40b7e3de8) | Root Stack, dynamic category route and invalid-ID fallback |
 | [Assignment 4](https://github.com/Aparna-Singha/campusstore-mobile/commit/a50ff6d56da96706e42fb9625bf17fa58bd529f3) | Typed products, category filtering, reusable cards and product-specific ADD Alerts |
-| Assignment 5 | Two-column FlatList, category title/count, valid empty category and final regression |
+| [Assignment 5](https://github.com/Aparna-Singha/campusstore-mobile/commit/1a3aee9278d3297ee51b22978a80faafb9bd2b9d) | Two-column FlatList, category title/count, valid empty category and final regression |
 
 Each numbered implementation was committed separately on `main`. Tags `assignment-2` through `assignment-5` await genuine screenshots and demos for their corresponding submission snapshots; `assignment-1` is already tagged. No later features were placed in an earlier implementation commit.
 
@@ -61,7 +61,7 @@ Assignment 1 was tested by the student on a physical OnePlus Android phone. Code
 
 [Watch the Assignment 1 demo](demo/assignment-1-demo.mp4) (31.62 seconds)
 
-Genuine screenshots and 30–60 second demos for Assignments 2–5 are pending. Capture instructions are in each milestone's verification document. No later milestone media is represented by Assignment 1 files.
+Genuine screenshots and 30–60 second demos for Assignments 2–5 are pending. Capture instructions are in the [media capture guide](docs/ASSIGNMENTS-2-5-MEDIA-CAPTURE.md) and each milestone's verification document. No later milestone media is represented by Assignment 1 files.
 
 ## Change summary
 
