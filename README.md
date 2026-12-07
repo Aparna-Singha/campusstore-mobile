@@ -54,3 +54,7 @@ The Assignment 1 milestone is the annotated [`assignment-1` tag](https://github.
 ## Assignment 2 change summary
 
 Home now has controlled search, a conditional Clear button, a trimmed search preview and five typed campus categories displayed through reusable cards. Category taps show a category-specific Alert. Genuine Assignment 2 screenshots and demo remain to be captured on a phone; see [verification notes](docs/assignment-2-verification.md).
+
+## Assignment 3 change summary
+
+Category cards now open a typed dynamic category route in the root Stack. The detail displays the selected category and a product placeholder, while unknown IDs show a safe fallback. Home search and tabs remain. Genuine Assignment 3 screenshots and demo are pending; see [verification notes](docs/assignment-3-verification.md).
