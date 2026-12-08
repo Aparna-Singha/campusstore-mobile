@@ -78,3 +78,7 @@ The project grew from a static Home into a typed browsing experience. Assignment
 ## Week 3 checkpoint — Assignment 8
 
 [`database/permissions.sql`](database/permissions.sql) prepares SELECT-only grants and RLS policies for the catalogue, with unavailable products hidden and unexpected policies or effective writes treated as a stop condition. The [sanitized Postman collection](evidence/assignment-8/postman-collection.json) uses empty project URL/key placeholders and includes guest reads plus a controlled denied-write check. Actual API exposure, privileges, requests and responses require the student's Supabase development project; see [Assignment 8 verification](docs/assignment-8-verification.md). The mobile app still uses local arrays at this checkpoint.
+
+## Week 3 checkpoint — Assignment 9
+
+Home now reads category rows from Supabase through a guest-only client configured with the ignored `.env` values shown in [`.env.example`](.env.example). It keeps the approved design, search preview and CategoryCard navigation while showing separate loading, configuration, request-error and empty states. The dynamic route reads its live category detail and temporarily maps the returned name to A5 local products; a renamed category can lose that temporary product match until A10 replaces it. Backend-driven and phone behavior are pending real testing. See [Assignment 9 verification](docs/assignment-9-verification.md).

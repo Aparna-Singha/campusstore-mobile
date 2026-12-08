@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { Alert, FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -5,11 +6,56 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import ProductCard from '@/components/ProductCard';
 import { categories } from '@/data/categories';
 import { products, type Product } from '@/data/products';
+import type { Category } from '@/types/category';
+import { supabase } from '../../../utils/supabase';
+
+type CategoryResult = {
+  routeId: string;
+  category: Category | null;
+  error: string;
+};
 
 export default function CategoryScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const category = categories.find((item) => item.id === id);
-  const categoryProducts = products.filter((product) => product.categoryId === id);
+  const [result, setResult] = useState<CategoryResult | null>(null);
+  const validId = /^[1-9]\d*$/.test(id ?? '');
+  const current = result?.routeId === id ? result : null;
+  const category = current?.category ?? null;
+  const loading = validId && Boolean(supabase) && !current;
+  const error = validId && !supabase
+    ? 'CampusStore needs a Supabase project URL and publishable key in .env.'
+    : (current?.error ?? '');
+
+  useEffect(() => {
+    let active = true;
+    const client = supabase;
+    if (!client || !validId) return;
+
+    async function loadCategory(apiClient: NonNullable<typeof supabase>) {
+      try {
+        const { data, error: queryError } = await apiClient.from('category')
+          .select('id,name,image').eq('id', id).maybeSingle();
+        if (!active) return;
+        setResult({
+          routeId: id,
+          category: queryError || !data ? null : { id: String(data.id), name: data.name, image: data.image },
+          error: queryError ? 'Could not load this category. Check your connection and catalogue access.' : '',
+        });
+      } catch {
+        if (active) setResult({
+          routeId: id, category: null, error: 'Could not load this category. Check your connection.',
+        });
+      }
+    }
+    void loadCategory(client);
+
+    return () => { active = false; };
+  }, [id, validId]);
+
+  // A9 bridge: match the live category name to the A5 local product catalogue.
+  // A10 replaces this with a server-side category_id product query.
+  const localCategory = categories.find((item) => item.name === category?.name);
+  const categoryProducts = products.filter((product) => product.categoryId === localCategory?.id);
 
   function showAddAlert(product: Product) {
     Alert.alert(`${product.name} — cart coming soon!`);
@@ -23,7 +69,15 @@ export default function CategoryScreen() {
         headerStyle: { backgroundColor: '#F7F8F2' },
         headerTintColor: '#173F30',
       }} />
-      {category ? (
+      {loading ? (
+        <View style={styles.invalidContent}>
+          <Text style={styles.subtitle}>Loading category...</Text>
+        </View>
+      ) : error ? (
+        <View style={styles.invalidContent}>
+          <Text style={styles.subtitle}>{error}</Text>
+        </View>
+      ) : category ? (
         <FlatList
           data={categoryProducts}
           renderItem={({ item }) => (

@@ -1,14 +1,46 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import CategoryCard from '@/components/CategoryCard';
-import { categories, type Category } from '@/data/categories';
+import type { Category } from '@/types/category';
+import { supabase } from '../../../utils/supabase';
 
 export default function HomeScreen() {
   const [searchQuery, setSearchQuery] = useState('');
+  const [categoryList, setCategoryList] = useState<Category[]>([]);
+  const [loading, setLoading] = useState(Boolean(supabase));
+  const [error, setError] = useState('');
+  const configurationError = supabase ? '' : 'CampusStore needs a Supabase project URL and publishable key in .env.';
   const router = useRouter();
+
+  useEffect(() => {
+    let active = true;
+    const client = supabase;
+    if (!client) return;
+
+    async function loadCategories(apiClient: NonNullable<typeof supabase>) {
+      try {
+        const { data, error: queryError } = await apiClient.from('category').select('id,name,image').order('id');
+        if (!active) return;
+        if (queryError) {
+          setError('Could not load categories. Check your connection and catalogue access.');
+        } else {
+          setCategoryList((data ?? []).map((row): Category => ({
+            id: String(row.id), name: row.name, image: row.image,
+          })));
+        }
+      } catch {
+        if (active) setError('Could not load categories. Check your connection.');
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+    void loadCategories(client);
+
+    return () => { active = false; };
+  }, []);
 
   function showCategory(category: Category) {
     router.push({ pathname: '/category/[id]', params: { id: category.id } });
@@ -57,11 +89,19 @@ export default function HomeScreen() {
           <Text style={styles.bodyText}>
             Everything you need for campus life, from classroom stationery and study gear to snacks and everyday hostel essentials.
           </Text>
-          <View style={styles.categoryGrid}>
-            {categories.map((category) => (
-              <CategoryCard key={category.id} category={category} onPress={showCategory} />
-            ))}
-          </View>
+          {loading ? (
+            <Text style={styles.catalogueState}>Loading categories...</Text>
+          ) : configurationError || error ? (
+            <Text style={styles.catalogueState}>{configurationError || error}</Text>
+          ) : categoryList.length === 0 ? (
+            <Text style={styles.catalogueState}>No categories available yet.</Text>
+          ) : (
+            <View style={styles.categoryGrid}>
+              {categoryList.map((category) => (
+                <CategoryCard key={category.id} category={category} onPress={showCategory} />
+              ))}
+            </View>
+          )}
         </View>
 
         <View style={styles.infoPanel}>
@@ -98,6 +138,7 @@ const styles = StyleSheet.create({
   clearText: { color: '#174D3B', fontSize: 14, fontWeight: '700' },
   searchPreview: { color: '#49634F', fontSize: 14, marginTop: 10 },
   categoryGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', marginTop: 20 },
+  catalogueState: { color: '#49634F', fontSize: 15, lineHeight: 22, marginTop: 20 },
   searchInput: { flex: 1, backgroundColor: '#FFFFFF', color: '#173F30', borderColor: '#D8E1D7', borderWidth: 1, borderRadius: 16, minHeight: 56, paddingHorizontal: 16, paddingVertical: 12, fontSize: 15 },
   categorySection: { marginTop: 36 },
   categoryTitle: { color: '#173F30', fontSize: 27, fontWeight: '800', letterSpacing: -0.5, marginBottom: 12 },
