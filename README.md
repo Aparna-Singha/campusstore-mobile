@@ -70,3 +70,7 @@ The project grew from a static Home into a typed browsing experience. Assignment
 ## Week 3 checkpoint — Assignment 6
 
 [`database/schema.sql`](database/schema.sql) prepares two PostgreSQL tables for a student-owned Supabase development project. One `category` can have many `products`; each product requires a valid category foreign key. Generated numeric IDs, non-null fields, unique category names, nonnegative numeric prices, restricted category deletion and RLS protect the catalogue structure. The SQL is for first-time execution after inspecting the target project. It has not been applied to a live database yet. See [Assignment 6 verification](docs/assignment-6-verification.md). The mobile app still uses the Assignment 5 local arrays at this checkpoint.
+
+## Week 3 checkpoint — Assignment 7
+
+[`database/seed.sql`](database/seed.sql) prepares five CampusStore categories and 15 products without assuming numeric IDs or duplicating records on rerun. [`database/queries.sql`](database/queries.sql) contains the required filters, ILIKE search, price sort, JOIN, LEFT JOIN counts and a targeted image update. The proposed fresh distribution is 4/4/4/3/0, preserving an odd row and empty Hostel Essentials. Database execution and the Table Editor exercise remain pending; see [Assignment 7 verification](docs/assignment-7-verification.md). The app still uses its A5 local catalogue at this checkpoint.
