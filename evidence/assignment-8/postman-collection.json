@@ -1,0 +1,89 @@
+{
+  "info": {
+    "name": "CampusStore Assignment 8 read-only catalogue",
+    "description": "Set collection variables locally. Use only a publishable key in the apikey header. Run against the student's development project after inspecting grants and RLS.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "SUPABASE_URL", "value": "" },
+    { "key": "SUPABASE_PUBLISHABLE_KEY", "value": "" },
+    { "key": "CATEGORY_ID", "value": "" },
+    { "key": "PRODUCT_ID", "value": "" },
+    { "key": "ORIGINAL_PRICE", "value": "" },
+    { "key": "PRICE_CEILING", "value": "100" }
+  ],
+  "item": [
+    {
+      "name": "GET categories",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "apikey", "value": "{{SUPABASE_PUBLISHABLE_KEY}}" }],
+        "url": "{{SUPABASE_URL}}/rest/v1/category?select=id,name,image&order=id.asc"
+      }
+    },
+    {
+      "name": "GET products",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "apikey", "value": "{{SUPABASE_PUBLISHABLE_KEY}}" }],
+        "url": "{{SUPABASE_URL}}/rest/v1/products?select=id,name,image,category_id,quantity,price&order=id.asc"
+      }
+    },
+    {
+      "name": "GET products for category",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "apikey", "value": "{{SUPABASE_PUBLISHABLE_KEY}}" }],
+        "url": "{{SUPABASE_URL}}/rest/v1/products?select=id,name,category_id,price&category_id=eq.{{CATEGORY_ID}}"
+      }
+    },
+    {
+      "name": "GET products below price",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "apikey", "value": "{{SUPABASE_PUBLISHABLE_KEY}}" }],
+        "url": "{{SUPABASE_URL}}/rest/v1/products?select=id,name,price&price=lt.{{PRICE_CEILING}}"
+      }
+    },
+    {
+      "name": "GET products by ascending price",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "apikey", "value": "{{SUPABASE_PUBLISHABLE_KEY}}" }],
+        "url": "{{SUPABASE_URL}}/rest/v1/products?select=id,name,price&order=price.asc"
+      }
+    },
+    {
+      "name": "GET selected price before or after PATCH",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "apikey", "value": "{{SUPABASE_PUBLISHABLE_KEY}}" }],
+        "url": "{{SUPABASE_URL}}/rest/v1/products?select=id,price&id=eq.{{PRODUCT_ID}}"
+      }
+    },
+    {
+      "name": "PATCH no-op price — must be denied",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "apikey", "value": "{{SUPABASE_PUBLISHABLE_KEY}}" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Prefer", "value": "return=representation" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"price\": {{ORIGINAL_PRICE}}}" },
+        "url": "{{SUPABASE_URL}}/rest/v1/products?id=eq.{{PRODUCT_ID}}"
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('guest write is denied, not a successful zero-row update', function () {",
+            "  pm.expect([401, 403]).to.include(pm.response.code);",
+            "});"
+          ]
+        }
+      }]
+    }
+  ]
+}

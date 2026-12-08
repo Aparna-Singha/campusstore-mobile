@@ -74,3 +74,7 @@ The project grew from a static Home into a typed browsing experience. Assignment
 ## Week 3 checkpoint — Assignment 7
 
 [`database/seed.sql`](database/seed.sql) prepares five CampusStore categories and 15 products without assuming numeric IDs or duplicating records on rerun. [`database/queries.sql`](database/queries.sql) contains the required filters, ILIKE search, price sort, JOIN, LEFT JOIN counts and a targeted image update. The proposed fresh distribution is 4/4/4/3/0, preserving an odd row and empty Hostel Essentials. Database execution and the Table Editor exercise remain pending; see [Assignment 7 verification](docs/assignment-7-verification.md). The app still uses its A5 local catalogue at this checkpoint.
+
+## Week 3 checkpoint — Assignment 8
+
+[`database/permissions.sql`](database/permissions.sql) prepares SELECT-only grants and RLS policies for the catalogue, with unavailable products hidden and unexpected policies or effective writes treated as a stop condition. The [sanitized Postman collection](evidence/assignment-8/postman-collection.json) uses empty project URL/key placeholders and includes guest reads plus a controlled denied-write check. Actual API exposure, privileges, requests and responses require the student's Supabase development project; see [Assignment 8 verification](docs/assignment-8-verification.md). The mobile app still uses local arrays at this checkpoint.
