@@ -35,8 +35,13 @@ For each negative test, use a separate `BEGIN; ... ROLLBACK;` in SQL Editor and 
 | `npx tsc --noEmit`, `npm run lint`, `git diff --check` | PASS — executed locally with the project's existing dependency copy |
 | `npx expo-doctor` | FAIL — 17/20; Metro/config reads timed out and Expo API/React Native Directory requests failed, so this run does not establish a package incompatibility |
 | `npm audit` | PASS with findings — 3 moderate, 0 high, 0 critical |
-| Tables, generated IDs, constraints and RLS in student Supabase project | BLOCKED — authorized connection pending |
-| Table Editor and Data API inspection | BLOCKED — authorized connection pending |
-| Two genuine screenshots and a 30–60-second demo | STUDENT DEVICE TEST REQUIRED |
+| Tables, generated IDs, constraints and RLS in student Supabase project | STUDENT-REPORTED PASS — raw SQL output not reviewed by Codex |
+| Rollback testing | STUDENT-REPORTED PASS — errors and rollback results not reviewed by Codex |
+| Public API read of both tables | PASS — Codex observed HTTP 200, 5 categories and 15 products on 9 December 2026 |
+| Two genuine screenshots and a 30–60-second demo | PENDING — no A6 media in repository |
 
-Capture real Table Editor/schema and RLS screenshots under `screenshots/assignment-6/`, and a real walkthrough under `demo/assignment-6/`. Do not include keys or passwords. The implementation commit is a checkpoint; a submission tag waits for backend verification and media.
+## Student-reported completion (9 December 2026)
+
+The student reports that the A6 tables, constraints and RLS were created and checked, including rollback testing. Codex did not observe the SQL Editor output, the constraint errors, or the RLS settings, so these are **student-reported results**, not independently executed database tests. The configured public API returned five category rows and 15 product rows in a separate read-only check; this confirms those tables are currently readable through the API but does not establish the constraint or rollback results.
+
+Raw SQL results and milestone media are still pending review. Capture real Table Editor/schema and RLS screenshots under `screenshots/assignment-6/`, and a real walkthrough under `demo/assignment-6/`. Do not include keys or passwords. A submission tag still waits for the required evidence.

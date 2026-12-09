@@ -23,8 +23,13 @@ Expected **from this SQL source on an otherwise empty catalogue**, not a live re
 | HTTPS image endpoints | PASS — HEAD requests returned HTTP 200 with image content types for all 19 distinct seed URLs on 9 December 2026; hosts may change later |
 | `npx tsc --noEmit`, `npm run lint`, `git diff --check` | PASS — executed locally |
 | Expo Doctor and npm audit | A7 Doctor attempt stalled during local dependency reads and was stopped; A6 completed 17/20 with environmental/network failures. Audit found 3 moderate, 0 high/critical. No dependencies changed at A7 |
-| Category/product counts, join/filter/search/sort results | BLOCKED — authorized Supabase connection pending |
-| Manual Table Editor insertion and targeted update | BLOCKED — dashboard access pending |
-| Two genuine screenshots and 30–60-second demo | STUDENT DEVICE TEST REQUIRED |
+| Category/product counts | PASS — Codex observed 5 categories and 15 products through guest API GET on 9 December 2026 |
+| SQL exercises | STUDENT-REPORTED PASS — SQL Editor output not reviewed by Codex |
+| Manual Table Editor insertion, seed rerun and targeted update result | UNCONFIRMED — not specifically reported or independently checked |
+| Two genuine screenshots and 30–60-second demo | PENDING — no A7 media in repository |
 
 Capture real seeded rows and SQL results under `screenshots/assignment-7/`, and a real 30–60-second walkthrough under `demo/assignment-7/`. No credentials, keys or fabricated output belong in media. This implementation checkpoint does not yet merit a submission tag.
+
+## Student-reported completion (9 December 2026)
+
+The student reports a completed five-category, 15-product seed and the A7 SQL exercises. Codex independently made read-only requests to the configured public API and received HTTP 200 with **5 category rows and 15 product rows**. That confirms current public row counts, not the SQL Editor exercise output, seed rerun behavior, or the manual Table Editor insertion. The required genuine A7 screenshots and demo are still absent from this repository.

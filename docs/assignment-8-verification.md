@@ -23,10 +23,15 @@ If Postman is unavailable but authorized API access is available, equivalent rea
 | SQL and sanitized Postman collection reviewed locally | PASS — source review only |
 | JSON parsing, `npx tsc --noEmit`, `npm run lint`, `git diff --check` | PASS — executed locally |
 | Expo Doctor | A8 attempt stalled reading local dependencies and was stopped; the completed A6 run returned 17/20 due file-read and network errors |
-| Data API exposure, grants, policies and RLS in development project | BLOCKED — authorized connection pending |
-| Guest GET requests and row validation | BLOCKED — publishable project configuration pending |
-| Denied no-op PATCH and unchanged price | BLOCKED — live API/security test pending |
+| Data API exposure and public GET | PASS — Codex observed HTTP 200 for both tables on 9 December 2026 |
+| Grants, policies and RLS in development project | UNCONFIRMED — raw introspection output not supplied |
+| Denied PATCH (HTTP 401) | STUDENT-REPORTED PASS — response not reviewed by Codex |
+| Unchanged price after denied PATCH | UNCONFIRMED — no before/after result supplied |
 | Unavailable product hidden and restored | NOT EXECUTED |
-| Two genuine screenshots and 30–60-second demo | STUDENT DEVICE TEST REQUIRED |
+| Two genuine screenshots and 30–60-second demo | PENDING — no A8 media in repository |
 
 Save redacted real request/response evidence under `evidence/assignment-8/`, screenshots under `screenshots/assignment-8/`, and a real walkthrough under `demo/assignment-8/`. A local SQL file or a screenshot alone does not prove the API's security. This implementation checkpoint is not a verified submission tag.
+
+## Student-reported completion (9 December 2026)
+
+The student reports successful public GET tests and a **401 response to PATCH**. Codex independently made read-only guest GET requests using the locally ignored publishable configuration: both `category` and `products` returned HTTP 200, with 5 and 15 rows respectively. Codex did not execute PATCH or inspect the student's Postman response, effective grants, RLS policy output, or before/after price. The denied write is **student-reported**; the detailed security configuration and unchanged-price confirmation remain unconfirmed. Redacted response evidence, genuine screenshots and a demo are still absent; no A8 submission tag has been created.
