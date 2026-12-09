@@ -12,7 +12,7 @@ Initial local `main` and `origin/main` were `804a6b3aa81edd7a497313d2798311839d5
 | A7 | Idempotent seed, queries and manual insertion guide prepared | BLOCKED: no live query results | Pending | [`39ebacd`](https://github.com/Aparna-Singha/campusstore-mobile/commit/39ebacd6567380d6e038ac8febbad651aab39b76) | Deferred | Pending |
 | A8 | Read-only security SQL and sanitized Postman collection prepared | BLOCKED: grants, RLS and guest HTTP not tested | Pending | [`b5db40d`](https://github.com/Aparna-Singha/campusstore-mobile/commit/b5db40d1fcedb6bffa110cc22868d5d0df0268cf) | Deferred | Pending |
 | A9 | SDK client and live Home category source prepared | BLOCKED: no configured development project | Pending | [`65a464c`](https://github.com/Aparna-Singha/campusstore-mobile/commit/65a464c3137b64d5ffaa1f83f4c52e4027a35d0b) | Deferred | Pending |
-| A10 | Live product query source and odd-row layout prepared | BLOCKED: no configured development project | Pending | A10 checkpoint to be recorded | Deferred | Pending |
+| A10 | Live product query source and odd-row layout prepared | BLOCKED: no configured development project | Pending | [`379423f`](https://github.com/Aparna-Singha/campusstore-mobile/commit/379423f770cdac8b82bd28bfcc6b47607b41ad0f) | Deferred | Pending |
 
 ## Rubric comparison (maximum 100 marks)
 

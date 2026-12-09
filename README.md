@@ -17,7 +17,7 @@ CampusStore is a campus essentials browsing app for students at Scaler School of
 | A7 | [39ebacd](https://github.com/Aparna-Singha/campusstore-mobile/commit/39ebacd6567380d6e038ac8febbad651aab39b76) | Rerunnable campus seed and SQL exercises checkpoint |
 | A8 | [b5db40d](https://github.com/Aparna-Singha/campusstore-mobile/commit/b5db40d1fcedb6bffa110cc22868d5d0df0268cf) | Read-only security SQL and sanitized Postman checkpoint |
 | A9 | [65a464c](https://github.com/Aparna-Singha/campusstore-mobile/commit/65a464c3137b64d5ffaa1f83f4c52e4027a35d0b) | Supabase SDK and live Home category source checkpoint |
-| A10 | [current main](https://github.com/Aparna-Singha/campusstore-mobile) | Server-filtered live products and odd-row grid checkpoint |
+| A10 | [379423f](https://github.com/Aparna-Singha/campusstore-mobile/commit/379423f770cdac8b82bd28bfcc6b47607b41ad0f) | Server-filtered live products and odd-row grid checkpoint |
 
 Only the original `assignment-1` tag exists. A2–A5 media and A6–A10 backend/media evidence are incomplete, so no additional submission tag is claimed. Earlier commits and the A1 tag remain unchanged.
 
