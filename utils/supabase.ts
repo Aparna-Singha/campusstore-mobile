@@ -11,7 +11,7 @@ function makeClient() {
 
   try {
     const parsed = new URL(url);
-    if (parsed.protocol !== 'https:' || !parsed.hostname.endsWith('.supabase.co')) {
+    if (parsed.protocol !== 'https:') {
       return null;
     }
     return createClient(url, key, {

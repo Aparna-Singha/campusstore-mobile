@@ -1,84 +1,84 @@
 # CampusStore
 
-CampusStore is a campus essentials browsing app for students at Scaler School of Technology in Bengaluru. It is one Expo, React Native and TypeScript project built through five progressive assignments. The approved forest-green and cream Home design remains the foundation.
+CampusStore is a campus essentials browsing app for students at Scaler School of Technology, Bengaluru. It uses Expo SDK 58, React Native, TypeScript, Expo Router and a forest-green/cream design. Assignments 1–5 built the original local catalogue; Week 3 Assignments 6–10 prepare a read-only Supabase/PostgreSQL catalogue and migrate the same UI to live reads. Cart, checkout, authentication and payments are outside this project.
 
-## Assignment progression
+**Current verification boundary:** the Week 3 SQL and app integration are committed as implementation checkpoints. No student-owned Supabase project has been connected to this workspace yet, so live tables, grants, API responses and device behavior are **not verified**. The app intentionally shows a configuration error without a local `.env`; it does not fall back to sample arrays.
 
-| Milestone | Features |
-|---|---|
-| [Assignment 1](https://github.com/Aparna-Singha/campusstore-mobile/tree/assignment-1) | Static Home, campus header, search area and category introduction |
-| [Assignment 2](https://github.com/Aparna-Singha/campusstore-mobile/commit/adbd5aab608e58c0079670da032da5bcc6aebeb4) | Controlled search, Clear button, preview and typed category grid with Alerts |
-| [Assignment 3](https://github.com/Aparna-Singha/campusstore-mobile/commit/b86a91905a0119ef842c3361849951e40b7e3de8) | Root Stack, dynamic category route and invalid-ID fallback |
-| [Assignment 4](https://github.com/Aparna-Singha/campusstore-mobile/commit/a50ff6d56da96706e42fb9625bf17fa58bd529f3) | Typed products, category filtering, reusable cards and product-specific ADD Alerts |
-| [Assignment 5](https://github.com/Aparna-Singha/campusstore-mobile/commit/1a3aee9278d3297ee51b22978a80faafb9bd2b9d) | Two-column FlatList, category title/count, valid empty category and final regression |
+## Progressive history
 
-Each numbered implementation was committed separately on `main`. Tags `assignment-2` through `assignment-5` await genuine screenshots and demos for their corresponding submission snapshots; `assignment-1` is already tagged. No later features were placed in an earlier implementation commit.
+| Assignment | Snapshot | Main addition |
+|---|---|---|
+| A1 | [assignment-1 tag](https://github.com/Aparna-Singha/campusstore-mobile/tree/assignment-1) | Static Home and approved branding |
+| A2 | [adbd5aa](https://github.com/Aparna-Singha/campusstore-mobile/commit/adbd5aab608e58c0079670da032da5bcc6aebeb4) | Controlled search, Clear and category cards |
+| A3 | [b86a919](https://github.com/Aparna-Singha/campusstore-mobile/commit/b86a91905a0119ef842c3361849951e40b7e3de8) | Tabs and dynamic category route |
+| A4 | [a50ff6d](https://github.com/Aparna-Singha/campusstore-mobile/commit/a50ff6d56da96706e42fb9625bf17fa58bd529f3) | Typed local products and reusable ProductCard |
+| A5 | [1a3aee9](https://github.com/Aparna-Singha/campusstore-mobile/commit/1a3aee9278d3297ee51b22978a80faafb9bd2b9d) | Two-column FlatList and empty/unknown states |
+| A6 | [620fd63](https://github.com/Aparna-Singha/campusstore-mobile/commit/620fd637c6cbf6e6ad5564dd7d8405f977742a6f) | First-time relational schema checkpoint |
+| A7 | [39ebacd](https://github.com/Aparna-Singha/campusstore-mobile/commit/39ebacd6567380d6e038ac8febbad651aab39b76) | Rerunnable campus seed and SQL exercises checkpoint |
+| A8 | [b5db40d](https://github.com/Aparna-Singha/campusstore-mobile/commit/b5db40d1fcedb6bffa110cc22868d5d0df0268cf) | Read-only security SQL and sanitized Postman checkpoint |
+| A9 | [65a464c](https://github.com/Aparna-Singha/campusstore-mobile/commit/65a464c3137b64d5ffaa1f83f4c52e4027a35d0b) | Supabase SDK and live Home category source checkpoint |
+| A10 | [current main](https://github.com/Aparna-Singha/campusstore-mobile) | Server-filtered live products and odd-row grid checkpoint |
 
-## Navigation and data
+Only the original `assignment-1` tag exists. A2–A5 media and A6–A10 backend/media evidence are incomplete, so no additional submission tag is claimed. Earlier commits and the A1 tag remain unchanged.
 
-Home shows the controlled search and category grid. Pressing a category opens `/category/[id]` above the Home/Explore tabs; Back returns to Home. Four categories have two products each. The valid Hostel Essentials category is empty, while an unknown ID shows “Category not found.” ADD names the selected product in a placeholder Alert; there is no cart or checkout.
+## Database setup and security
 
-`Category` has `id`, `name` and `image` string fields. `Product` has `id`, `categoryId`, `name`, numeric `price`, `quantity` and `image`. A product belongs to a category when `product.categoryId === category.id`. The Home preview does not filter items.
+Use a **student-owned development project**, never the instructor's or a production project. Inspect its Table Editor, SQL Editor, Data API settings, roles, grants and RLS before applying anything. The files assume an empty catalogue in `public`:
 
-```text
-src/app/_layout.tsx             Root Stack and status bar
-src/app/(tabs)/                Home and Explore tabs
-src/app/category/[id].tsx      Dynamic category screen
-src/components/                CategoryCard and ProductCard
-src/data/                      Typed categories and products
-assets/                        App icons and splash assets
-screenshots/                   A1 media and A2–A5 capture folders
-demo/                          A1 video and A2–A5 capture folders
-docs/                          Milestone verification, viva and final review
+1. [`database/schema.sql`](database/schema.sql) creates exactly `public.category` and `public.products`. Run it **once on a fresh project**; it is intentionally not a rerunnable migration and never drops tables or rows.
+2. [`database/seed.sql`](database/seed.sql) inserts five original campus categories and 15 products. Its unique-key conflict handling prevents duplicate seed rows on reruns and resolves generated category IDs by name. For the manual Table Editor exercise, run its first transaction, insert Campus Sticky Notes in Table Editor, then run its second transaction.
+3. [`database/queries.sql`](database/queries.sql) lists categories/products, filters by category, searches with ILIKE, finds prices below ₹100, sorts by price, joins category names, counts empty categories with LEFT JOIN, and performs a targeted image update with verification.
+4. After inspecting existing policies and privileges, [`database/permissions.sql`](database/permissions.sql) enables RLS, grants only SELECT to `anon` and `authenticated`, and creates two SELECT policies. It stops for review if unexpected policies or effective write privileges remain. Inspect its actual verification output before claiming read-only access.
+
+`category.id` and `products.id` are generated numeric primary keys. Each product requires a `category_id` foreign key to one category; a category can have many products and cannot be deleted while referenced. Price uses `numeric(10,2)` with a nonnegative check, while quantity is text such as `750 ml`. Product availability defaults to true; the public product SELECT policy hides unavailable rows. The proposed fresh seed has product counts 4/4/4/3/0, leaving Hostel Essentials genuinely empty. **These are source expectations, not observed database counts.**
+
+Data API exposure makes a table addressable over HTTP; GRANT permits an operation; RLS decides which rows that operation can see. A publishable key identifies the project and is safe to bundle only because grants and RLS enforce access. Database passwords, secret keys and service-role keys must never enter app code, `.env`, Postman exports or screenshots. The sanitized [Postman collection](evidence/assignment-8/postman-collection.json) uses empty URL/key placeholders and covers guest GETs, filtered/sorted requests and a controlled denied no-op PATCH followed by a price recheck. See [A8 verification](docs/assignment-8-verification.md) for the required security proof.
+
+## Configure and run the app
+
+Install Node.js 22 and npm. Copy [`.env.example`](.env.example) to `.env`, then enter the **student development** project URL and **publishable** key from Supabase Connect/API Keys. Only these public variables are accepted:
+
+```env
+EXPO_PUBLIC_SUPABASE_URL=
+EXPO_PUBLIC_SUPABASE_KEY=
 ```
 
-## Run and check
-
-Install Node.js 22 and npm, then run:
+`.env` is Git-ignored. Expo embeds `EXPO_PUBLIC_*` values in the mobile bundle, so never put a privileged credential there. Restart Metro after changing `.env`.
 
 ```bash
 npm ci
 npx expo start
 ```
 
-Open the QR code in a compatible Expo Go app on an Android phone. For connection trouble, use `npx expo start --tunnel`. If Expo Go does not support the SDK, use an SDK 58 development build.
+Open the QR code in a compatible Expo Go app on Android. If local networking fails, `npx expo start --tunnel` may help. This app uses only guest reads and does not add auth storage, cart state or checkout behavior.
 
-```bash
-npx tsc --noEmit
-npm run lint
-npx expo-doctor
-npx expo export --platform android --output-dir /tmp/campusstore-export
+## App data flow
+
+Home mounts → `utils/supabase.ts` guest client → `category` SELECT (`id,name,image`) → numeric IDs normalized to strings → existing CategoryCard grid → `/category/[id]` route. The controlled search input remains a **preview** with a Clear button; it does not query products.
+
+The dynamic screen queries category detail by ID with `maybeSingle()` and products with server-side `eq('category_id', routeId)` in `Promise.all`. It normalizes product IDs and numeric prices, formats ₹ prices, and renders the existing ProductCard in a two-column FlatList. A keyed view and effect cleanup prevent old route responses from appearing after navigation. A layout-only empty View keeps an odd last row aligned without becoming a product, count or ADD target. ADD still shows an Alert naming the exact product; it makes no database write.
+
+The UI distinguishes loading, missing configuration, request failure, invalid ID, unknown category, valid empty category and populated category. External HTTPS images may fail or change; cards fall back to the existing app icon. Seven seed images are clearly labeled PNG placeholders until actual product photos are supplied.
+
+```text
+database/                     schema, seed, queries and permissions SQL
+utils/supabase.ts             guest-only client from public Expo variables
+src/app/(tabs)/               Home and Explore tabs
+src/app/category/[id].tsx     live category detail and filtered products
+src/components/              reusable CategoryCard and ProductCard
+src/types/                   normalized Category and Product models
+docs/                        verification, viva, review and capture guides
+screenshots/, demo/           real media locations; Week 3 media pending
+evidence/assignment-8/        sanitized Postman collection
 ```
 
-Test Home search with text, whitespace and Clear; tap each category; check Back, product filtering and each ADD Alert; open Hostel Essentials for the empty state and `/category/999` for the invalid state. See the [final review](docs/FINAL-ASSIGNMENT-REVIEW.md) for actual verification outcomes and remaining device checks.
+## Verification and submission evidence
 
-## Submission evidence
+Locally, TypeScript, lint and Android export have passed for both the A9 and A10 app checkpoints. Expo Doctor completed 19/20 after A10, with pre-existing SDK 58 version alignment warnings for `@expo/ui`, `expo` and `expo-router`; no unrelated packages were upgraded. `npm audit` reported three moderate and no high or critical findings. See [Week 3 final review](docs/WEEK3-FINAL-REVIEW.md) and the [A6](docs/assignment-6-verification.md), [A7](docs/assignment-7-verification.md), [A8](docs/assignment-8-verification.md), [A9](docs/assignment-9-verification.md) and [A10](docs/assignment-10-verification.md) reports for exact outcomes and pending live tests.
 
-Assignment 1 was tested by the student on a physical OnePlus Android phone. Codex verified its media but did not run the phone. The Home screenshot below predates the status bar contrast correction and still shows Expo Go's Tools button; the student confirmed the current app has dark status icons without that button.
+Assignment 1 was tested by the student on a physical OnePlus Android phone. Codex reviewed the genuine media but did not run that phone. The A1 Home screenshot predates the status bar correction and shows Expo Go's Tools button; the student reported that the current app has dark status icons without that button.
 
 <img src="screenshots/assignment-1-home.webp" alt="Assignment 1 CampusStore Home" width="280" />
 <img src="screenshots/assignment-1-search.webp" alt="Assignment 1 search and footer" width="280" />
 
-[Watch the Assignment 1 demo](demo/assignment-1-demo.mp4) (31.62 seconds)
-
-Genuine screenshots and 30–60 second demos for Assignments 2–5 are pending. Capture instructions are in the [media capture guide](docs/ASSIGNMENTS-2-5-MEDIA-CAPTURE.md) and each milestone's verification document. No later milestone media is represented by Assignment 1 files.
-
-## Change summary
-
-The project grew from a static Home into a typed browsing experience. Assignments 2–5 added controlled search, data-driven categories, dynamic routing, reusable product cards, and a two-column FlatList with clear empty and invalid states. The app uses native React Native components, Expo Router and StyleSheet, without a backend, cart or external UI library.
-
-## Week 3 checkpoint — Assignment 6
-
-[`database/schema.sql`](database/schema.sql) prepares two PostgreSQL tables for a student-owned Supabase development project. One `category` can have many `products`; each product requires a valid category foreign key. Generated numeric IDs, non-null fields, unique category names, nonnegative numeric prices, restricted category deletion and RLS protect the catalogue structure. The SQL is for first-time execution after inspecting the target project. It has not been applied to a live database yet. See [Assignment 6 verification](docs/assignment-6-verification.md). The mobile app still uses the Assignment 5 local arrays at this checkpoint.
-
-## Week 3 checkpoint — Assignment 7
-
-[`database/seed.sql`](database/seed.sql) prepares five CampusStore categories and 15 products without assuming numeric IDs or duplicating records on rerun. [`database/queries.sql`](database/queries.sql) contains the required filters, ILIKE search, price sort, JOIN, LEFT JOIN counts and a targeted image update. The proposed fresh distribution is 4/4/4/3/0, preserving an odd row and empty Hostel Essentials. Database execution and the Table Editor exercise remain pending; see [Assignment 7 verification](docs/assignment-7-verification.md). The app still uses its A5 local catalogue at this checkpoint.
-
-## Week 3 checkpoint — Assignment 8
-
-[`database/permissions.sql`](database/permissions.sql) prepares SELECT-only grants and RLS policies for the catalogue, with unavailable products hidden and unexpected policies or effective writes treated as a stop condition. The [sanitized Postman collection](evidence/assignment-8/postman-collection.json) uses empty project URL/key placeholders and includes guest reads plus a controlled denied-write check. Actual API exposure, privileges, requests and responses require the student's Supabase development project; see [Assignment 8 verification](docs/assignment-8-verification.md). The mobile app still uses local arrays at this checkpoint.
-
-## Week 3 checkpoint — Assignment 9
-
-Home now reads category rows from Supabase through a guest-only client configured with the ignored `.env` values shown in [`.env.example`](.env.example). It keeps the approved design, search preview and CategoryCard navigation while showing separate loading, configuration, request-error and empty states. The dynamic route reads its live category detail and temporarily maps the returned name to A5 local products; a renamed category can lose that temporary product match until A10 replaces it. Backend-driven and phone behavior are pending real testing. See [Assignment 9 verification](docs/assignment-9-verification.md).
+[Watch the A1 demo](demo/assignment-1-demo.mp4) (31.62 seconds). Genuine A2–A5 media remains pending; see their [capture guide](docs/ASSIGNMENTS-2-5-MEDIA-CAPTURE.md). Genuine A6–A10 screenshots and 30–60-second demos are also pending; use the [Week 3 capture guide](docs/WEEK3-MEDIA-CAPTURE.md). No placeholder directory or prior screenshot is represented as new evidence.
